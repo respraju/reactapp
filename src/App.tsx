@@ -1,4 +1,3 @@
-import * as React from 'react';
 import TopBar from './components/TopBar';
 import { CustomerList } from './components/CustomerList';
 import { ProductList } from './components/ProductList';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface Order {
@@ -35,8 +35,8 @@ const bgColors = [
 export function OrderList() {
     const [orders, setOrders] = useState<Order[]>([]);
     const [search, setSearch] = useState<string>("");
-    const [sortKey, setSortKey] = useState<SortKey>("Id");
-    const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+    const [sortKey] = useState<SortKey>("Id");
+    const [sortOrder] = useState<"asc" | "desc">("asc");
     const [page, setPage] = useState<number>(1);
 
     useEffect(() => {
@@ -54,7 +54,7 @@ export function OrderList() {
     const sorted = [...filtered].sort((a, b) => {
         if (a[sortKey] < b[sortKey]) return sortOrder === "asc" ? -1 : 1;
         if (a[sortKey] > b[sortKey]) return sortOrder === "asc" ? 1 : -1;
-        return0;
+        return 0;
     });
 
     // Paging
